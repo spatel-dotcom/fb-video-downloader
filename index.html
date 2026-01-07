@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Facebook Video Downloader</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #fff;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 12px;
+            width: 100%;
+            background: #1877f2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0f5dc8;
+        }
+        a {
+            display: block;
+            margin-top: 15px;
+            color: green;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        small {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Facebook Video Downloader</h2>
+    <input type="text" id="videoUrl" placeholder="Paste Facebook video link">
+    <button onclick="downloadVideo()">Get Download Link</button>
+
+    <div id="result"></div>
+
+    <small>For personal & permitted use only</small>
+</div>
+
+<script>
+function downloadVideo() {
+    let url = document.getElementById("videoUrl").value;
+    let result = document.getElementById("result");
+
+    if(url === "") {
+        alert("Please paste Facebook video link");
+        return;
+    }
+
+    // Free public API (no login required)
+    let api = `https://savefrom.net/api/convert?url=${encodeURIComponent(url)}`;
+
+    result.innerHTML = `
+        <a href="${api}" target="_blank">
+            👉 Click here to download video
+        </a>
+    `;
+}
+</script>
+
+</body>
+</html>
